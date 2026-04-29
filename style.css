@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: #eee;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#game-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 624px;
+    padding: 8px 0;
+}
+
+#hud {
+    display: flex;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#hud span {
+    background: #222;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid #444;
+}
+
+#controls {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    background: #333;
+    color: #eee;
+    border: 2px solid #666;
+    padding: 6px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #555;
+    border-color: #888;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#game-canvas {
+    border: 3px solid #666;
+    background: #000;
+    display: block;
+}
+
+#game-overlay {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 624px;
+    height: 624px;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s;
+}
+
+#game-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#game-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#overlay-content {
+    text-align: center;
+}
+
+#overlay-title {
+    font-size: 48px;
+    color: #ffcc00;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px #aa8800;
+}
+
+#overlay-message {
+    font-size: 18px;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+#overlay-sub {
+    font-size: 14px;
+    color: #999;
+}
+
+#overlay-sub.hidden {
+    display: none;
+}
+
+#instructions {
+    width: 624px;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 13px;
+    color: #888;
+}
